@@ -607,7 +607,7 @@ function arcPath(cx, cy, r, a0, a1) {
   return 'M ' + x0 + ' ' + y0 + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x1 + ' ' + y1;
 }
 
-const CAT_COLORS = ['#E0707F', '#F5B3A9', '#A3485F', '#EBA06E', '#6FA0C4', '#A88BCF', '#6FB394', '#F0C05C'];
+const CAT_COLORS = ['#E0707F', '#CFCFCF', '#A3485F', '#EBA06E', '#6FA0C4', '#A88BCF', '#6FB394', '#F0C05C'];
 let statYear = today.getFullYear();
 let statMonth = today.getMonth();
 
@@ -687,10 +687,10 @@ function renderStats() {
   const R = 70;
   const C = 2 * Math.PI * R;
   const svg = svgEl('svg', { viewBox: `0 0 ${SIZE} ${SIZE}`, width: SIZE, height: SIZE });
-  svg.append(svgEl('circle', { cx: 90, cy: 90, r: R, fill: 'none', stroke: '#FCE3DC', 'stroke-width': 26 }));
+  svg.append(svgEl('circle', { cx: 90, cy: 90, r: R, fill: 'none', stroke: '#ECECEC', 'stroke-width': 26 }));
   const ring = svgEl('g', { transform: 'rotate(-90 90 90)' });
-  const label = svgEl('text', { x: 90, y: 84, 'text-anchor': 'middle', fill: '#9A7F80', 'font-size': 12 });
-  const value = svgEl('text', { x: 90, y: 106, 'text-anchor': 'middle', fill: '#3D2A2F', 'font-size': 17, 'font-weight': 700 });
+  const label = svgEl('text', { x: 90, y: 84, 'text-anchor': 'middle', fill: '#8D8D8D', 'font-size': 12 });
+  const value = svgEl('text', { x: 90, y: 106, 'text-anchor': 'middle', fill: '#343434', 'font-size': 17, 'font-weight': 700 });
   label.textContent = statLabel;
   value.textContent = `${total.toLocaleString('ko-KR')}원`;
   svg.append(ring, label, value);
@@ -709,7 +709,7 @@ function renderStats() {
     if (index === null) {
       label.textContent = statLabel;
       label.setAttribute('font-size', 12);
-      label.setAttribute('fill', '#9A7F80');
+      label.setAttribute('fill', '#8D8D8D');
       value.textContent = `${total.toLocaleString('ko-KR')}원`;
       value.setAttribute('font-size', 17);
     } else {
@@ -1621,13 +1621,13 @@ function renderHomeDonut(container, cats, total) {
   const R = 50;
   const C = 2 * Math.PI * R;
   const svg = svgEl('svg', { viewBox: '0 0 132 132', width: 132, height: 132 });
-  svg.append(svgEl('circle', { cx: 66, cy: 66, r: R, fill: 'none', stroke: '#FCE3DC', 'stroke-width': 20 }));
+  svg.append(svgEl('circle', { cx: 66, cy: 66, r: R, fill: 'none', stroke: '#ECECEC', 'stroke-width': 20 }));
   const ring = svgEl('g', { transform: 'rotate(-90 66 66)' });
   const legend = document.createElement('ul');
   legend.className = 'home-legend';
   let acc = 0;
   shown.forEach(([name, amount], i) => {
-    const color = name === '기타' ? '#F0DCD5' : CAT_COLORS[i % CAT_COLORS.length];
+    const color = name === '기타' ? '#E3E3E3' : CAT_COLORS[i % CAT_COLORS.length];
     const len = (amount / total) * C;
     ring.append(svgEl('path', {
       d: arcPath(66, 66, R, (acc / C) * 2 * Math.PI, ((acc + len) / C) * 2 * Math.PI),
@@ -1647,7 +1647,7 @@ function renderHomeDonut(container, cats, total) {
     legend.append(li);
   });
   svg.append(ring);
-  const center = svgEl('text', { x: 66, y: 71, 'text-anchor': 'middle', fill: '#3D2A2F', 'font-size': 13, 'font-weight': 700 });
+  const center = svgEl('text', { x: 66, y: 71, 'text-anchor': 'middle', fill: '#343434', 'font-size': 13, 'font-weight': 700 });
   center.textContent = shortAmount(total) + '원';
   svg.append(center);
   container.append(svg, legend);
