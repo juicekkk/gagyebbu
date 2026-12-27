@@ -3393,3 +3393,47 @@ body.is-browser #screen {
 .link-btn {
   color: #C65A70;
 }
+
+/* 홈 이번 달 소비 카드: 그라데이션 테두리로 구분 */
+.ledger-summary {
+  position: relative;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    linear-gradient(135deg, #E0707F 0%, #B9B9C4 55%, #E0707F 100%) border-box;
+  box-shadow: 0 10px 24px rgba(70, 70, 80, 0.12);
+}
+
+/* 흰 요약 카드 위에서도 진행 바 바탕이 보이도록 */
+.ledger-summary .ledger-bar {
+  background: #ECECF0;
+}
+
+/* 홈 이번 달 소비 카드: 그레이 테두리, 숫자 강조는 줄임 */
+.ledger-summary {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    linear-gradient(135deg, #D6D6DD 0%, #A9A9B4 100%) border-box;
+  box-shadow: 0 6px 16px rgba(70, 70, 80, 0.08);
+}
+.ledger-summary .ledger-label {
+  font-size: 13px;
+  color: #8A8A93;
+}
+.ledger-summary .ledger-left {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2E2E33;
+}
+.ledger-summary .ledger-foot {
+  font-size: 12px;
+  color: #6F6F78;
+}
+
+/* 홈 이번 달 소비 카드 테두리: 더 연한 그레이 */
+.ledger-summary {
+  background:
+    linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    linear-gradient(135deg, #ECECF0 0%, #DCDCE2 100%) border-box;
+}
