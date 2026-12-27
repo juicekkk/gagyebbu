@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'" />
+  <title>가계쀼</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="toolbar">
+    <select id="device" aria-label="기기 사이즈 선택"></select>
+    <span id="info"></span>
+    <button id="mobile-btn" class="dev-btn" type="button">모바일로 보기</button>
+  </header>
+
+  <main id="screen">
+    <!-- ================= 탭 화면 ================= -->
+
+    <!-- ① 홈 (가계부 초안) -->
+    <section class="view" data-view="home">
+      <div class="app-head"><div class="logo">가계<span>쀼</span></div></div>
+      <div class="scroll">
+        <div class="ledger-month">
+          <button class="ledger-step" id="home-prev" type="button" aria-label="이전 달">‹</button>
+          <strong id="home-month"></strong>
+          <button class="ledger-step" id="home-next" type="button" aria-label="다음 달">›</button>
+        </div>
+
+        <section class="ledger-summary">
+          <div class="ledger-label" id="home-label">이번 달 소비</div>
+          <div class="ledger-left" id="home-total"></div>
+          <div class="ledger-bar"><span id="home-bar"></span></div>
+          <div class="ledger-foot">
+            <span>예산 <b id="home-budget"></b></span>
+            <span>남은 예산 <b id="home-remain"></b></span>
+          </div>
+        </section>
+
+        <section class="ledger-block">
+          <div class="ledger-head">
+            <h2>카테고리별 지출 TOP3</h2>
+            <button class="link-btn" id="home-more-stats" type="button" data-tab-go="stats">전체보기</button>
+          </div>
+          <ul class="ledger-cats" id="home-cats"></ul>
+        </section>
+
+        <section class="ledger-block">
+          <div class="ledger-head">
+            <h2 id="home-recent-title">최근 내역</h2>
+            <button class="link-btn" id="home-more-history" type="button" data-tab-go="history">전체보기</button>
+          </div>
+          <ul class="ledger-list" id="home-recent"></ul>
+          <div class="home-donut" id="home-donut" hidden></div>
+          <button class="home-view-btn" id="home-view-history" type="button" data-tab-go="history" hidden></button>
+        </section>
+      </div>
+
+      <div class="ledger-menu" hidden>
+        <button class="ledger-action" type="button" data-open="s-budget">
+          <span class="ledger-action-icon">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5a9 9 0 0 1 5.5 5.5H15z"/></svg>
+          </span>
+          <span class="ledger-action-label">예산설정</span>
+        </button>
+        <button class="ledger-action" type="button" data-open="s-recurring-add">
+          <span class="ledger-action-icon">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>
+          </span>
+          <span class="ledger-action-label">반복지출추가</span>
+        </button>
+        <button class="ledger-action" type="button" data-open="s-add-tx">
+          <span class="ledger-action-icon">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+          </span>
+          <span class="ledger-action-label">내역추가</span>
+        </button>
+      </div>
+      <button class="ledger-fab" type="button" aria-label="추가 메뉴" aria-expanded="false">+</button>
+    </section>
+
+    <!-- ② 대화 -->
+    <section class="view" data-view="talk" hidden>
+      <div class="scroll">
+        <div class="app-head">
+          <h1 class="title">대화</h1>
+          <button class="icon-btn" aria-label="대화 검색" type="button">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+        </div>
+
+        <!-- 평소 상태 -->
+        <div id="talk-normal">
+          <button class="week-card" type="button" data-open="s-weekly">
+            <span class="week-label">이번 주 돌아보기 · 11월 3주</span>
+            <strong class="week-title">이번 주엔 지수님 이야기를<br>가장 많이 했어요</strong>
+            <span class="week-foot">
+              <span>마음을 기울인 사람 4명</span>
+              <span class="week-link">자세히 ›</span>
+            </span>
+          </button>
+
+          <div class="section-head">
+            <span class="section-title">사람별 이야기</span>
+            <span class="muted">최근에 이야기한 순</span>
+          </div>
+          <div class="card list-card">
+            <button class="list-row" type="button" data-open="s-stories">
+              <span class="avatar" style="background:#F2C6B8"></span>
+              <span class="row-main">
+                <span class="row-top"><span class="row-name">지수 <em class="tag tag-accent">썸</em></span><span class="muted">어제</span></span>
+                <span class="row-sub">관심이 없는 걸까</span>
+              </span>
+            </button>
+            <button class="list-row" type="button" data-open="s-stories">
+              <span class="avatar" style="background:#DCE6DA"></span>
+              <span class="row-main">
+                <span class="row-top"><span class="row-name">팀장님 <em class="tag">직장</em></span><span class="muted">11/16</span></span>
+                <span class="row-sub">회의에서 또 참았어</span>
+              </span>
+            </button>
+            <button class="list-row" type="button" data-open="s-stories">
+              <span class="avatar" style="background:#E3DCEB"></span>
+              <span class="row-main">
+                <span class="row-top"><span class="row-name">민호 <em class="tag">친구</em></span><span class="muted">11/14</span></span>
+                <span class="row-sub">오랜만에 연락이 왔어</span>
+              </span>
+            </button>
+            <button class="list-row" type="button" data-open="s-stories">
+              <span class="avatar" style="background:#EFE3C8"></span>
+              <span class="row-main">
+                <span class="row-top"><span class="row-name">엄마 <em class="tag">가족</em></span><span class="muted">11/11</span></span>
+                <span class="row-sub">통화가 길어졌어</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 오랜만에 돌아왔을 때 (4주 이상 공백) -->
+        <div id="talk-return" hidden>
+          <div class="return-card">
+            <div class="return-head">
+              <span class="avatar avatar-ring" style="background:#F2C6B8"></span>
+              <span class="return-meta">
+                <span class="accent-text">오랜만이에요</span>
+                <span class="muted small">마지막 이야기 · 9월 14일</span>
+              </span>
+            </div>
+            <strong class="return-title">마지막엔 지수님에게<br>마음을 많이 기울였죠.<br>요즘은 어때요?</strong>
+            <div class="return-answers">
+              <button class="answer" type="button" data-open="s-chat">여전히 신경 쓰여요</button>
+              <button class="answer" type="button" data-open="s-chat">그동안 많이 달라졌어요</button>
+              <button class="answer" type="button" data-open="s-chat">다른 사람 이야기를 하고 싶어요</button>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <span class="section-title">사람별 이야기</span>
+            <span class="muted">최근에 이야기한 순</span>
+          </div>
+          <div class="card list-card">
+            <button class="list-row" type="button" data-open="s-stories">
+              <span class="avatar avatar-sm" style="background:#F2C6B8"></span>
+              <span class="row-main"><span class="row-top"><span class="row-name">지수 <em class="tag tag-accent">썸</em></span><span class="muted">9/14</span></span></span>
+            </button>
+            <button class="list-row" type="button" data-open="s-stories">
+              <span class="avatar avatar-sm" style="background:#DCE6DA"></span>
+              <span class="row-main"><span class="row-top"><span class="row-name">팀장님 <em class="tag">직장</em></span><span class="muted">9/10</span></span></span>
+            </button>
+            <button class="list-row" type="button" data-open="s-stories">
+              <span class="avatar avatar-sm" style="background:#E3DCEB"></span>
+              <span class="row-main"><span class="row-top"><span class="row-name">민호 <em class="tag">친구</em></span><span class="muted">9/02</span></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="fab" type="button" data-open="s-chat">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>
+        털어놓기
+      </button>
+    </section>
+
+    <!-- ③ 관계 -->
+    <section class="view" data-view="people" hidden>
+      <div class="scroll">
+        <div class="app-head">
+          <h1 class="title">관계</h1>
+          <div class="head-actions">
+            <button class="text-btn" type="button" data-open="s-edit">편집</button>
+            <div class="seg" id="people-seg">
+              <button type="button" class="is-on" data-people-mode="list">목록</button>
+              <button type="button" data-people-mode="map">지도</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="people-list" class="people-list">
+          <div class="group">
+            <div class="group-label">연애</div>
+            <button class="person-card" type="button" data-open="s-person">
+              <span class="avatar avatar-ring" style="background:#F2C6B8"></span>
+              <span class="row-main">
+                <span class="row-top"><span class="row-name">지수</span><span class="muted small">썸 · 11월 10일부터</span></span>
+              </span>
+              <span class="trend up">↑ 가까워짐</span>
+            </button>
+          </div>
+          <div class="group">
+            <div class="group-label">직장</div>
+            <div class="card">
+              <button class="person-row" type="button" data-open="s-person">
+                <span class="avatar avatar-sm" style="background:#DCE6DA"></span>
+                <span class="row-main"><span class="row-top"><span class="row-name">팀장님</span><span class="muted small">갈등 중</span></span></span>
+                <span class="trend down">↓ 멀어짐</span>
+              </button>
+              <button class="person-row" type="button" data-open="s-person">
+                <span class="avatar avatar-sm" style="background:#E9E2D6"></span>
+                <span class="row-main"><span class="row-top"><span class="row-name">서연</span><span class="muted small">동료</span></span></span>
+                <span class="trend flat">→ 그대로</span>
+              </button>
+            </div>
+          </div>
+          <div class="group">
+            <div class="group-label">친구</div>
+            <div class="card">
+              <button class="person-row" type="button" data-open="s-person">
+                <span class="avatar avatar-sm" style="background:#E3DCEB"></span>
+                <span class="row-main"><span class="row-top"><span class="row-name">민호</span><span class="muted small">오랜 친구</span></span></span>
+                <span class="trend up">↑ 가까워짐</span>
+              </button>
+            </div>
+          </div>
+          <div class="group">
+            <div class="group-label">가족</div>
+            <div class="card">
+              <button class="person-row" type="button" data-open="s-person">
+                <span class="avatar avatar-sm" style="background:#EFE3C8"></span>
+                <span class="row-main"><span class="row-top"><span class="row-name">엄마</span><span class="muted small">가족</span></span></span>
+                <span class="trend flat">→ 그대로</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="people-map" class="people-map" hidden></div>
+      </div>
+    </section>
+
+    <!-- ④ 나 -->
+    <section class="view" data-view="me" hidden>
+      <div class="scroll">
+        <div class="app-head">
+          <h1 class="title">나</h1>
+        </div>
+
+        <div class="card summary-card">
+          <div class="label">이번 주의 나</div>
+          <p class="summary-text">확인받고 싶은 마음이 컸던 한 주였어요. 연애와 직장 모두에서요.</p>
+        </div>
+
+        <div class="section-head">
+          <span class="section-title">패턴 카드</span>
+          <span class="muted">2 / 4 발견</span>
+        </div>
+        <div class="pattern-grid">
+          <div class="pattern-card">
+            <div class="label accent-text">연애</div>
+            <div class="pattern-text">답장이 늦으면 확인받고 싶어져요</div>
+          </div>
+          <div class="pattern-card">
+            <div class="label accent-text">직장</div>
+            <div class="pattern-text">윗사람과 부딪히면 참다가 터져요</div>
+          </div>
+          <div class="pattern-card locked">
+            <div class="pattern-text muted">대화 3번 더 하면 열려요</div>
+          </div>
+          <div class="pattern-card locked">
+            <div class="pattern-text muted">친구 이야기가 쌓이면 열려요</div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-title">나의 경계</span>
+          <span class="muted">패턴 2개에서 찾았어요</span>
+        </div>
+        <div class="card boundary-card">
+          <p class="boundary-intro">관계 속에서 내가 편안한 선과, 자주 흔들리는 선이에요</p>
+          <div class="boundary-block">
+            <div class="label ok-text">지켜지고 있는 선</div>
+            <div class="bullet">연락은 하루 한두 번이면 충분해요</div>
+            <div class="bullet">주말엔 혼자만의 시간이 필요해요</div>
+          </div>
+          <div class="boundary-block">
+            <div class="label warn-text">자주 흔들리는 선</div>
+            <div class="bullet">답장이 늦으면 내가 먼저 맞춰줘요 <em class="tag tag-accent">지수</em></div>
+            <div class="bullet">부당한 지적에도 바로 말하지 못해요 <em class="tag">팀장님</em></div>
+          </div>
+          <div class="boundary-ask">
+            <span>이 경계, 맞는 것 같아요?</span>
+            <div class="btn-row">
+              <button class="btn-primary small-btn" type="button">맞아요</button>
+              <button class="btn-ghost small-btn" type="button">고칠래요</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-title">7일 마음 흐름</span>
+          <span class="muted">높을수록 편안했어요</span>
+        </div>
+        <div class="card flow-card">
+          <div class="bars">
+            <span style="height:40%"></span>
+            <span style="height:62%"></span>
+            <span style="height:50%"></span>
+            <span style="height:78%"></span>
+            <span style="height:58%"></span>
+            <span style="height:34%"></span>
+            <span style="height:70%"></span>
+          </div>
+          <div class="days">
+            <span>목</span><span>금</span><span>토</span><span>일</span><span>월</span><span>화</span><span>수</span>
+          </div>
+        </div>
+
+        <div class="card list-card">
+          <button class="menu-row" type="button">
+            <span class="row-main"><span class="row-name">구독 관리</span><span class="muted small">무료 체험 5일 남음</span></span>
+            <span class="chev">›</span>
+          </button>
+          <button class="menu-row" type="button">
+            <span class="row-main"><span class="row-name">내 데이터 관리</span><span class="muted small">내보내기 · 삭제</span></span>
+            <span class="chev">›</span>
+          </button>
+          <button class="menu-row" type="button" data-open="s-settings">
+            <span class="row-main"><span class="row-name">설정</span></span>
+            <span class="chev">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 상세 화면 (탭바 숨김) ================= -->
+
+    <!-- 대화 · 채팅 -->
+    <section class="overlay" data-screen="s-chat" hidden>
+      <header class="sub-head">
+        <button class="icon-btn" type="button" data-back aria-label="뒤로">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="sub-title">
+          <strong>지수님 이야기</strong>
+          <small>대화 내용은 나만 볼 수 있어요</small>
+        </div>
+      </header>
+      <div class="chat-body" id="chat-log">
+        <div class="bubble them">어제 말한 지수님이요? 답장은 왔어요?</div>
+        <div class="bubble me">응, 근데 하루 지나서 왔어. 관심이 없는 걸까</div>
+        <div class="bubble them">답장 하나로 판단하긴 어려워요. 지난주엔 지수님이 먼저 연락했다고 했잖아요. 그때와 지금, 내 마음은 어떻게 달라요?</div>
+
+        <div class="suggest-card" id="suggest">
+          <div class="label accent-text">관계 단계 제안</div>
+          <div class="suggest-text">지수님과는 <b>서로 관심 있는 단계</b>로 보여요. 맞나요?</div>
+          <div class="btn-row wrap">
+            <button class="btn-primary" type="button" data-answer="맞아요로 기록했어요">맞아요</button>
+            <button class="btn-ghost" type="button" data-answer="아직 모르겠어요로 기록했어요">아직 모르겠어요</button>
+            <button class="btn-ghost" type="button" data-answer="아니에요로 기록했어요">아니에요</button>
+          </div>
+        </div>
+      </div>
+      <form class="chat-input" id="chat-form">
+        <label for="chat-msg" class="sr-only">메시지</label>
+        <input id="chat-msg" placeholder="편하게 털어놓아 보세요" autocomplete="off" />
+        <button class="icon-round" type="button" aria-label="음성으로 말하기">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button class="icon-round send" type="submit" aria-label="보내기">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- 대화 · 이번 주 돌아보기 -->
+    <section class="overlay" data-screen="s-weekly" hidden>
+      <header class="sub-head">
+        <button class="icon-btn" type="button" data-back aria-label="뒤로">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="sub-title">
+          <h1>이번 주 돌아보기</h1>
+          <small>11월 17일 – 23일 · 마음을 기울인 사람 4명</small>
+        </div>
+      </header>
+      <div class="scroll">
+        <div class="card pad">
+          <div class="label accent-text">1 · 마음의 기울기</div>
+          <div class="big-text">이번 주 내 마음은 지수님 쪽으로 기울었어요</div>
+          <div class="meter-row"><span>지수</span><div class="meter"><i style="width:45%;background:#C2553B"></i></div><span>45%</span></div>
+          <div class="meter-row"><span>팀장님</span><div class="meter"><i style="width:30%"></i></div><span>30%</span></div>
+          <div class="meter-row"><span>민호</span><div class="meter"><i style="width:15%"></i></div><span>15%</span></div>
+          <div class="meter-row"><span>엄마</span><div class="meter"><i style="width:10%"></i></div><span>10%</span></div>
+        </div>
+
+        <div class="card pad">
+          <div class="label accent-text">2 · 관계 변화</div>
+          <button class="change-row" type="button" data-open="s-person">
+            <i class="dot-mark" style="background:#C2553B"></i>
+            <span><b>지수님이 가까워졌어요</b><small>11/18 늦은 답장 이야기에서 마음을 많이 썼어요</small></span>
+          </button>
+          <div class="change-row">
+            <i class="dot-mark" style="background:#8FA88A"></i>
+            <span><b>팀장님과는 멀어졌어요</b><small>11/16 회의에서 참았던 이야기 이후</small></span>
+          </div>
+        </div>
+
+        <div class="lock-note">구독하면 더 볼 수 있어요</div>
+        <div class="card list-card">
+          <div class="lock-row"><span class="label">3 · 감정 흐름</span><span>화요일이 가장 힘들었어요. 이유는…</span></div>
+          <div class="lock-row"><span class="label">4 · 패턴 후보</span><span>이번 주에도 답장 때문에 불안했어요…</span></div>
+          <div class="lock-row"><span class="label">5 · 다음 주 작은 제안</span><span>팀장님께 한 번은 먼저…</span></div>
+        </div>
+
+        <div class="bottom-cta">
+          <button class="btn-dark wide" type="button">구독하고 전체 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대화 · 사람별 이야기 -->
+    <section class="overlay" data-screen="s-stories" hidden>
+      <header class="sub-head">
+        <button class="icon-btn" type="button" data-back aria-label="뒤로">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </header>
+      <div class="scroll">
+        <div class="stories-head">
+          <span class="avatar avatar-lg avatar-ring" style="background:#F2C6B8"></span>
+          <div>
+            <h1>지수님이 나온 이야기</h1>
+            <small class="muted">이야기 조각 5개 · 11월 2일부터</small>
+          </div>
+        </div>
+        <button class="btn-primary wide" type="button" data-open="s-chat">이어서 털어놓기</button>
+
+        <div class="story-list">
+          <button class="story" type="button" data-open="s-chat">
+            <span class="muted small">11월 18일 · 어제</span>
+            <span class="story-quote">"응, 근데 하루 지나서 왔어. 관심이 없는 걸까"</span>
+            <span class="accent-text small">늦은 답장에 불안했던 이야기</span>
+          </button>
+          <button class="story" type="button" data-open="s-chat">
+            <span class="muted small">11월 16일</span>
+            <span class="story-quote">"팀장님 때문에 너무 지쳐서 지수 답장도 못 했어"</span>
+            <span class="row-between"><span class="accent-text small">지친 날, 답장을 미룬 이야기</span><em class="tag tag-green">팀장님도 나옴</em></span>
+          </button>
+          <button class="story" type="button" data-open="s-chat">
+            <span class="muted small">11월 12일</span>
+            <span class="story-quote">"지수가 먼저 주말에 뭐 하냐고 물어봤어"</span>
+            <span class="accent-text small">먼저 연락이 온 설렌 이야기</span>
+          </button>
+          <div class="story faded">
+            <span class="muted small">11월 10일</span>
+            <span class="story-quote">"요즘 계속 지수 생각이 나"</span>
+            <span class="accent-text small">관심에서 썸으로 바뀐 날</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 관계 · 상세 -->
+    <section class="overlay" data-screen="s-person" hidden>
+      <header class="sub-head">
+        <button class="icon-btn" type="button" data-back aria-label="뒤로">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </header>
+      <div class="scroll">
+        <div class="stories-head">
+          <span class="avatar avatar-lg" style="background:#F2C6B8"></span>
+          <div>
+            <h1>지수</h1>
+            <small class="muted"><em class="tag tag-accent">썸</em> 11월 10일부터</small>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <div class="row-between"><span class="label">관심 온도</span><span class="muted small">중간에서 높음 사이</span></div>
+          <div class="temp"><i></i></div>
+          <p class="muted small">먼저 연락한 일과 늦은 답장이 함께 있어서 범위로 보여드려요.</p>
+        </div>
+
+        <div class="section-title pad-x">신호 카드</div>
+        <div class="signal-list">
+          <div class="signal good"><b>좋은 신호</b><span>먼저 연락이 왔어요</span><small>11/12 대화</small></div>
+          <div class="signal warn"><b>주의 신호</b><span>답장이 하루 늦었어요</span><small>11/18 대화</small></div>
+          <div class="signal"><b>아직 모름</b><span>만남 제안에 대한 반응</span><small>더 지켜봐요</small></div>
+        </div>
+
+        <div class="section-title pad-x">관계 타임라인</div>
+        <div class="card pad timeline">
+          <div><span>11월 18일</span><span>늦은 답장에 불안했어요</span></div>
+          <div><span>11월 10일</span><span>관심 → 썸으로 바뀌었어요</span></div>
+          <div><span>11월 2일</span><span>처음 이야기했어요</span></div>
+        </div>
+
+        <div class="btn-row pad-x">
+          <button class="btn-primary grow" type="button" data-open="s-chat">더 이야기하기</button>
+          <button class="btn-ghost grow" type="button">대화 리허설 <span class="lock">잠금</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 관계 · 정보 고치기 -->
+    <section class="overlay" data-screen="s-edit" hidden>
+      <header class="sub-head split">
+        <button class="text-btn" type="button" data-back>취소</button>
+        <h1>관계 정보 고치기</h1>
+        <button class="text-btn accent-text" type="button" data-back>저장</button>
+      </header>
+      <div class="scroll">
+        <div class="edit-origin">
+          <span class="avatar avatar-sm" style="background:#E9E2D6"></span>
+          <span class="muted small">대화에서 11월 8일에 처음 나왔어요</span>
+        </div>
+
+        <div class="field">
+          <label for="edit-name" class="label">이름</label>
+          <input id="edit-name" value="이서연" />
+          <small class="muted">바꾸면 지난 이야기 속 '서연'도 모두 이 이름으로 연결돼요</small>
+        </div>
+
+        <div class="field">
+          <span class="label">분류</span>
+          <div class="seg-row" data-single>
+            <button type="button" data-cat="연애">연애</button>
+            <button type="button" data-cat="직장">직장</button>
+            <button type="button" data-cat="친구" class="is-on">친구</button>
+            <button type="button" data-cat="가족">가족</button>
+            <button type="button" data-cat="new">+ 직접 만들기</button>
+          </div>
+          <small class="muted">직장 → 친구로 옮겨요. 관계 지도와 필터에도 바로 반영돼요</small>
+        </div>
+
+        <div class="card">
+          <button class="menu-row" type="button">
+            <span class="row-main"><span class="row-name">다른 사람과 합치기</span><span class="muted small">같은 사람이 두 번 나왔을 때</span></span>
+            <span class="chev">›</span>
+          </button>
+          <button class="menu-row" type="button">
+            <span class="row-main"><span class="row-name">지도에서 숨기기</span><span class="muted small">기록은 남아요</span></span>
+            <span class="chev">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 설정 · 예산 설정 -->
+    <section class="overlay" data-screen="s-budget" hidden>
+      <header class="sub-head split">
+        <button class="text-btn" type="button" data-back>뒤로</button>
+        <h1>예산 설정</h1>
+        <span class="sub-spacer"></span>
+      </header>
+      <div class="scroll">
+        <div class="field">
+          <span class="label">월 예산</span>
+          <div id="budget-total"></div>
+        </div>
+        <button class="btn-primary wide" id="budget-save-bottom" type="button" data-back>저장</button>
+      </div>
+    </section>
+
+    <!-- 설정 · 카테고리 관리 -->
+    <section class="overlay" data-screen="s-categories" hidden>
+      <header class="sub-head split">
+        <button class="text-btn" type="button" data-back>뒤로</button>
+        <h1>카테고리 관리</h1>
+        <span class="sub-spacer"></span>
+      </header>
+      <div class="scroll">
+        <section class="ledger-block">
+          <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="1단계 분류">
+            <button type="button" data-cat-tab="지출" class="is-on">지출</button>
+            <button type="button" data-cat-tab="수입">수입</button>
+            <button type="button" data-cat-tab="저축">저축</button>
+            <button type="button" data-cat-tab="부채">부채</button>
+          </div>
+          <ul class="cat-list" id="cat-list"></ul>
+          <div class="cat-add">
+            <input id="cat-new" maxlength="10" placeholder="새 2단계 항목" />
+            <button class="cat-add-btn" id="cat-add-btn" type="button">추가</button>
+          </div>
+          <p class="cat-hint">≡ 을 끌어서 순서를 바꿀 수 있어요</p>
+        </section>
+      </div>
+    </section>
+      </div>
+    </section>
+
+    <!-- 설정 · 반복 지출 -->
+    <section class="overlay" data-screen="s-recurring" hidden>
+      <header class="sub-head split">
+        <button class="text-btn" type="button" data-back>뒤로</button>
+        <h1>반복 지출</h1>
+        <span class="sub-spacer"></span>
+      </header>
+      <div class="scroll">
+        <section class="ledger-block">
+          <h2>등록된 반복 지출</h2>
+          <div id="rec-list"></div>
+        </section>
+      </div>
+      <button class="ledger-fab" type="button" data-open="s-recurring-add" aria-label="반복 지출 추가">+</button>
+    </section>
+
+    <!-- 설정 · 반복 지출 추가 -->
+    <section class="overlay" data-screen="s-recurring-add" hidden>
+      <header class="sub-head split">
+        <button class="text-btn" type="button" data-back>뒤로</button>
+        <h1>반복 지출 추가</h1>
+        <span class="sub-spacer"></span>
+      </header>
+      <div class="scroll">
+        <section class="ledger-block rec-form">
+          <div class="field">
+            <span class="label">반복 날짜</span>
+            <div class="day-pick"><div class="day-wheel" id="rec-day" role="listbox" aria-label="반복 날짜"></div></div>
+          </div>
+          <div class="field">
+            <span class="label">기간</span>
+            <div class="dur-grid" id="rec-dur"></div>
+            <p class="dur-hint" id="rec-dur-hint"></p>
+          </div>
+          <div class="field">
+            <span class="label">분류</span>
+            <div class="tx-cat">
+              <span class="tx-select"><select id="rec-kind" aria-label="1단계 분류">
+                <option value="지출" selected>지출</option>
+                <option value="수입">수입</option>
+                <option value="저축">저축</option>
+                <option value="부채">부채</option>
+              </select></span>
+              <span class="tx-select"><select id="rec-cat" aria-label="2단계 분류"></select></span>
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">금액</span>
+            <button class="money-row" id="rec-amount" type="button"><span class="money-val is-empty" id="rec-amount-text"></span></button>
+          </div>
+          <div class="field">
+            <label class="label" for="rec-name">메모</label>
+            <input id="rec-name" />
+          </div>
+          <button class="btn-primary wide" id="rec-save-bottom" type="button">저장</button>
+        </section>
+      </div>
+    </section>
+
+    <!-- 가계부 · 내역 추가 -->
+    <section class="overlay" data-screen="s-add-tx" hidden>
+      <header class="sub-head split">
+        <button class="text-btn" type="button" data-back>뒤로</button>
+        <h1 id="tx-title">내역추가</h1>
+        <span class="sub-spacer"></span>
+      </header>
+      <div class="scroll">
+        <div class="field">
+          <span class="label">분류</span>
+          <div class="tx-cat">
+            <span class="tx-select"><select id="tx-kind" aria-label="1단계 분류">
+              <option value="지출" selected>지출</option>
+              <option value="수입">수입</option>
+              <option value="저축">저축</option>
+              <option value="부채">부채</option>
+            </select></span>
+            <span class="tx-select"><select id="tx-sub" aria-label="2단계 분류"></select></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">날짜</span>
+          <button class="tx-date-btn" id="tx-date-btn" type="button" aria-haspopup="dialog">
+            <span id="tx-date-text"></span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="tx-amount" class="label">금액</label>
+          <button class="tx-amount-btn" id="tx-amount" type="button" aria-haspopup="dialog"><span id="tx-amount-text"></span></button>
+        </div>
+
+        <div class="field">
+          <label for="tx-memo" class="label">메모</label>
+          <input id="tx-memo" />
+        </div>
+
+        <button class="btn-primary wide" id="tx-save" type="button">저장</button>
+      </div>
+    </section>
+
+    <!-- 내역 관리 시트 -->
+    <div class="tx-sheet-wrap" id="tx-sheet" hidden>
+      <div class="tx-sheet-scrim" id="tx-sheet-scrim"></div>
+      <div class="tx-sheet" role="dialog" aria-label="내역 관리">
+        <div class="tx-sheet-summary">
+          <div><b id="ts-name"></b><small id="ts-meta"></small></div>
+          <span id="ts-amount"></span>
+        </div>
+        <div class="tx-sheet-actions" id="ts-actions">
+          <button type="button" id="ts-edit">수정</button>
+          <button type="button" id="ts-copy">복사</button>
+          <button type="button" id="ts-delete" class="danger">삭제</button>
+        </div>
+        <p class="tx-sheet-note" id="ts-note" hidden>반복 지출로 자동 입력된 내역이에요. 설정 › 반복 지출에서 바꿀 수 있어요.</p>
+        <button type="button" class="tx-sheet-go" id="ts-go-rec" hidden>반복 지출로 이동</button>
+        <button type="button" class="tx-sheet-close" id="ts-close">닫기</button>
+      </div>
+    </div>
+
+    <!-- 금액 숫자 키패드 -->
+    <div class="pad-wrap" id="pad-wrap" hidden>
+      <div class="pad-scrim" id="pad-scrim"></div>
+      <div class="pad-card" role="dialog" aria-label="금액 입력">
+        <div class="pad-head">
+          <span class="pad-title" id="pad-title"></span>
+        </div>
+        <div class="pad-display" id="pad-display"></div>
+        <div class="pad-grid">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" class="pad-utility" data-key="clear" aria-label="전체 삭제">C</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" class="pad-utility" data-key="back" aria-label="한 글자 지우기">⌫</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-key="00">00</button>
+          <button type="button" class="span2" data-key="0">0</button>
+          <button type="button" class="span2 pad-ok" id="pad-ok">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 날짜 선택 팝업 -->
+    <div class="cal-wrap" id="cal-wrap" hidden>
+      <div class="cal-scrim" id="cal-scrim"></div>
+      <div class="cal-card" role="dialog" aria-label="날짜 선택">
+        <div class="cal-top">
+          <button type="button" class="cal-nav" id="cal-prev" aria-label="이전 달">‹</button>
+          <div class="cal-pick">
+            <span class="tx-select"><select id="cal-year" aria-label="연도"></select></span>
+            <span class="tx-select"><select id="cal-month" aria-label="월"></select></span>
+          </div>
+          <button type="button" class="cal-nav" id="cal-next" aria-label="다음 달">›</button>
+        </div>
+        <div class="cal-week">
+          <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-actions">
+          <button type="button" class="cal-btn" id="cal-cancel">취소</button>
+          <button type="button" class="cal-btn primary" id="cal-ok">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 나 · 설정 -->
+    <section class="overlay" data-screen="s-settings" hidden>
+      <header class="sub-head">
+        <button class="icon-btn" type="button" data-back aria-label="뒤로">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="sub-title-only">설정</h1>
+      </header>
+      <div class="scroll">
+        <div class="group-label pad-x">AI 대화 방식</div>
+        <div class="card pad">
+          <div class="set-row"><span>말투</span><div class="seg"><button type="button" class="is-on">다정하게</button><button type="button">담백하게</button></div></div>
+          <div class="set-row"><span>대화 성향</span><div class="seg"><button type="button" class="is-on">들어주기 위주</button><button type="button">조언 위주</button></div></div>
+          <div class="set-row"><span>답변 길이</span><div class="seg"><button type="button" class="is-on">짧게</button><button type="button">자세히</button></div></div>
+        </div>
+
+        <div class="group-label pad-x">알림</div>
+        <div class="card">
+          <button class="menu-row" type="button"><span class="row-name">이번 주 돌아보기 받기</span><span class="muted small">일요일 밤 9시</span></button>
+          <div class="menu-row static">
+            <span class="row-name">패턴 발견 알림</span>
+            <button class="switch" role="switch" aria-checked="true" aria-label="패턴 발견 알림"><span></span></button>
+          </div>
+          <button class="menu-row" type="button"><span class="row-name">방해 금지 시간</span><span class="muted small">밤 12시 – 아침 8시</span></button>
+        </div>
+
+        <div class="group-label pad-x">화면</div>
+        <div class="card pad">
+          <div class="set-row"><span>다크 모드</span><div class="seg"><button type="button" class="is-on">시스템</button><button type="button">밝게</button><button type="button">어둡게</button></div></div>
+          <div class="set-row"><span>글자 크기</span><span class="muted small">보통</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 내역 탭 (초안) ================= -->
+    <section class="view" data-view="history" hidden>
+      <div class="app-head"><div class="logo">내역</div></div>
+      <div class="scroll">
+        <div class="ledger-month">
+          <button class="ledger-step" id="hist-prev" type="button" aria-label="이전 달">‹</button>
+          <strong id="hist-month"></strong>
+          <button class="ledger-step" id="hist-next" type="button" aria-label="다음 달">›</button>
+        </div>
+        <div class="hist-toggle" role="group" aria-label="보기 방식">
+          <button type="button" class="is-on" data-hist-mode="list">목록</button>
+          <button type="button" data-hist-mode="cal">달력</button>
+        </div>
+        <section class="hist-cal" id="hist-cal" hidden>
+          <div class="hist-week">
+            <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+          </div>
+          <div class="hist-grid" id="hist-grid"></div>
+        </section>
+        <div id="hist-list"></div>
+      </div>
+      <button class="ledger-fab hist-fab" type="button" data-open="s-add-tx" aria-label="내역 추가">+</button>
+    </section>
+
+    <!-- ================= 통계 탭 (초안) ================= -->
+    <section class="view" data-view="stats" hidden>
+      <div class="app-head"><div class="logo">통계</div></div>
+      <div class="scroll">
+        <div class="hist-toggle stat-mode" role="group" aria-label="통계 보기 방식">
+          <button type="button" class="is-on" data-stat-mode="month">월별</button>
+          <button type="button" data-stat-mode="range">기간</button>
+        </div>
+        <div class="ledger-month" id="stat-month-nav">
+          <button class="ledger-step" id="stat-prev" type="button" aria-label="이전 달">‹</button>
+          <strong id="stat-month"></strong>
+          <button class="ledger-step" id="stat-next" type="button" aria-label="다음 달">›</button>
+        </div>
+        <section class="stat-range" id="stat-range" hidden>
+          <div class="range-row">
+            <button class="range-btn" id="range-start" type="button"><span class="rb-label">시작</span><span class="rb-date" id="range-start-date"></span></button>
+            <span class="range-sep">~</span>
+            <button class="range-btn" id="range-end" type="button"><span class="rb-label">종료</span><span class="rb-date" id="range-end-date"></span></button>
+          </div>
+          <div class="range-quick">
+            <button type="button" data-range-quick="7">최근 7일</button>
+            <button type="button" data-range-quick="30">최근 30일</button>
+            <button type="button" data-range-quick="90">최근 3개월</button>
+            <button type="button" data-range-quick="year">올해</button>
+          </div>
+          <div class="range-filter">
+            <div class="range-kinds" role="group" aria-label="1단계 분류">
+              <button type="button" class="is-on" data-range-kind="지출">지출</button>
+              <button type="button" data-range-kind="수입">수입</button>
+              <button type="button" data-range-kind="저축">저축</button>
+              <button type="button" data-range-kind="부채">부채</button>
+            </div>
+            <span class="tx-select"><select id="range-sub" aria-label="2단계 분류"></select></span>
+          </div>
+        </section>
+
+        <section class="stat-card stat-top is-side">
+          <div class="stat-title">이번 달 지출 구성</div>
+          <div class="donut-wrap" id="stat-donut"></div>
+          <ul class="stat-legend" id="stat-legend"></ul>
+        </section>
+
+        <section class="ledger-block" id="range-results" hidden>
+          <h2 id="range-results-title"></h2>
+          <ul class="ledger-list" id="range-list"></ul>
+        </section>
+
+        <section class="ledger-block" id="week-section">
+          <h2 id="week-chart-title">주간 지출</h2>
+          <div class="stat-card"><div class="bar-chart" id="week-chart"></div></div>
+          <p class="chart-hint">막대를 누르면 해당 주 기간 통계로 이동해요</p>
+        </section>
+
+        <section class="ledger-block" id="month-section">
+          <h2>월간 지출 <small class="muted" id="month-chart-sub">최근 6개월</small></h2>
+          <div class="stat-card"><div class="bar-chart" id="month-chart"></div></div>
+          <p class="chart-hint">막대를 누르면 해당 월 기간 통계로 이동해요</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= 설정 탭 ================= -->
+    <section class="view" data-view="settings" hidden>
+      <div class="app-head"><div class="logo">설정</div></div>
+      <div class="scroll">
+        <section class="ledger-block">
+          <ul class="ledger-list">
+            <li class="set-li">
+              <button class="set-btn" type="button" data-open="s-budget">
+                <span class="set-main"><b>예산 설정</b><small>한 달 전체 지출 한도</small></span>
+                <span class="chev">›</span>
+              </button>
+            </li>
+            <li class="set-li">
+              <button class="set-btn" type="button" data-open="s-categories">
+                <span class="set-main"><b>카테고리 관리</b><small>카테고리 분류 추가와 삭제</small></span>
+                <span class="chev">›</span>
+              </button>
+            </li>
+            <li class="set-li">
+              <button class="set-btn" type="button" data-open="s-recurring">
+                <span class="set-main"><b>반복 지출</b><small>월세, 구독료 등 매달 자동으로 들어가요</small></span>
+                <span class="chev">›</span>
+              </button>
+            </li>
+            <li><div><b>앱 정보</b><small>버전 0.1.0 (PoC)</small></div></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= 하단 메뉴 ================= -->
+    <nav id="tabbar" aria-label="하단 메뉴">
+      <button class="tab is-active" type="button" data-tab="home">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>홈</span>
+      </button>
+      <button class="tab" type="button" data-tab="history">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+        <span>내역</span>
+      </button>
+      <button class="tab" type="button" data-tab="stats">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>통계</span>
+      </button>
+      <button class="tab" type="button" data-tab="settings">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span>설정</span>
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- 모바일로 보기: 접속 QR (Electron 창에서만) -->
+  <div class="mobile-modal" id="mobile-modal" hidden>
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+    <div class="mobile-card" role="dialog" aria-label="모바일로 보기">
+      <h2>모바일로 보기</h2>
+      <p class="mobile-desc">같은 와이파이에 연결된 폰 카메라로 찍어 주세요</p>
+      <div class="mobile-qr" id="mobile-qr"></div>
+      <p class="mobile-url" id="mobile-url"></p>
+      <p class="mobile-note">앱이 켜져 있는 동안만 열려요. 폰과 이 맥의 데이터는 따로예요.</p>
+      <button class="mobile-close" id="mobile-close" type="button">닫기</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
