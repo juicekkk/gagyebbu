@@ -1465,7 +1465,7 @@ body {
   margin: 12px 20px 0;
   padding: 20px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #E7E7E7 0%, #DDDDDD 100%);
+  background: linear-gradient(135deg, #F7F7F7 0%, #EEEEEE 100%);
   color: #343434;
 }
 .ledger-label {
@@ -1687,7 +1687,7 @@ body {
   color: #343434;
   font: inherit;
   font-size: 15px;
-  box-shadow: 0 2px 6px rgba(219, 108, 146, 0.06);
+  box-shadow: 0 2px 6px rgba(70, 70, 80, 0.06);
   cursor: pointer;
 }
 .tx-select select:focus {
@@ -1727,7 +1727,7 @@ body {
   color: #343434;
   font: inherit;
   font-size: 15px;
-  box-shadow: 0 2px 6px rgba(219, 108, 146, 0.06);
+  box-shadow: 0 2px 6px rgba(70, 70, 80, 0.06);
   cursor: pointer;
 }
 .tx-date-btn svg {
@@ -1870,7 +1870,7 @@ body {
   font-size: 18px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 2px 6px rgba(219, 108, 146, 0.06);
+  box-shadow: 0 2px 6px rgba(70, 70, 80, 0.06);
   cursor: pointer;
 }
 .tx-amount-btn .is-empty {
@@ -2008,7 +2008,7 @@ body {
 .hist-toggle button.is-on {
   background: #fff;
   color: #A3485F;
-  box-shadow: 0 2px 6px rgba(219, 108, 146, 0.15);
+  box-shadow: 0 2px 6px rgba(70, 70, 80, 0.15);
 }
 .hist-cal {
   margin: 14px 20px 0;
@@ -2129,7 +2129,7 @@ body {
   padding: 16px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 6px 18px rgba(219, 108, 146, 0.08);
+  box-shadow: 0 6px 18px rgba(70, 70, 80, 0.08);
 }
 .stat-top {
   margin-top: 14px;
@@ -2211,7 +2211,7 @@ body {
   padding: 16px 18px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 6px 18px rgba(219, 108, 146, 0.08);
+  box-shadow: 0 6px 18px rgba(70, 70, 80, 0.08);
 }
 
 /* 통계: 도넛 호버 시 해당 항목 표시 */
@@ -2248,7 +2248,7 @@ body {
   color: #343434;
   font: inherit;
   font-size: 15px;
-  box-shadow: 0 2px 6px rgba(219, 108, 146, 0.06);
+  box-shadow: 0 2px 6px rgba(70, 70, 80, 0.06);
   cursor: pointer;
 }
 .money-val {
@@ -2492,7 +2492,7 @@ body {
 .cat-tabs button.is-on {
   background: #fff;
   color: #A3485F;
-  box-shadow: 0 2px 6px rgba(219, 108, 146, 0.15);
+  box-shadow: 0 2px 6px rgba(70, 70, 80, 0.15);
 }
 .cat-list {
   list-style: none;
@@ -2723,7 +2723,7 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  box-shadow: 0 2px 6px rgba(219, 108, 146, 0.06);
+  box-shadow: 0 2px 6px rgba(70, 70, 80, 0.06);
   cursor: pointer;
 }
 .tx-select.is-open .dd-btn {
@@ -2808,7 +2808,7 @@ body {
   padding: 16px 18px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 6px 18px rgba(219, 108, 146, 0.08);
+  box-shadow: 0 6px 18px rgba(70, 70, 80, 0.08);
 }
 .home-donut svg {
   flex: 0 0 auto;
@@ -3042,7 +3042,7 @@ body {
   padding: 14px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 6px 18px rgba(219, 108, 146, 0.08);
+  box-shadow: 0 6px 18px rgba(70, 70, 80, 0.08);
 }
 .range-row {
   display: grid;
