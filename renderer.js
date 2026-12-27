@@ -607,7 +607,7 @@ function arcPath(cx, cy, r, a0, a1) {
   return 'M ' + x0 + ' ' + y0 + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x1 + ' ' + y1;
 }
 
-const CAT_COLORS = ['#EE6A97', '#F7A8C4', '#B5557A', '#F4B183', '#9FB7E8', '#B9A3E3', '#8FD1B8', '#F6D365'];
+const CAT_COLORS = ['#E26A93', '#F3B3CB', '#A14E74', '#F4B183', '#9FB7E8', '#B9A3E3', '#8FD1B8', '#F6D365'];
 let statYear = today.getFullYear();
 let statMonth = today.getMonth();
 
@@ -687,7 +687,7 @@ function renderStats() {
   const R = 70;
   const C = 2 * Math.PI * R;
   const svg = svgEl('svg', { viewBox: `0 0 ${SIZE} ${SIZE}`, width: SIZE, height: SIZE });
-  svg.append(svgEl('circle', { cx: 90, cy: 90, r: R, fill: 'none', stroke: '#FBE0EA', 'stroke-width': 26 }));
+  svg.append(svgEl('circle', { cx: 90, cy: 90, r: R, fill: 'none', stroke: '#FBE3EC', 'stroke-width': 26 }));
   const ring = svgEl('g', { transform: 'rotate(-90 90 90)' });
   const label = svgEl('text', { x: 90, y: 84, 'text-anchor': 'middle', fill: '#A88A97', 'font-size': 12 });
   const value = svgEl('text', { x: 90, y: 106, 'text-anchor': 'middle', fill: '#3B2430', 'font-size': 17, 'font-weight': 700 });
@@ -716,7 +716,7 @@ function renderStats() {
       const [name, amount] = cats[index];
       label.textContent = name;
       label.setAttribute('font-size', 14);
-      label.setAttribute('fill', '#B5557A');
+      label.setAttribute('fill', '#A14E74');
       value.textContent = `${amount.toLocaleString('ko-KR')}원 · ${Math.round((amount / total) * 100)}%`;
       value.setAttribute('font-size', 12);
     }
@@ -1621,7 +1621,7 @@ function renderHomeDonut(container, cats, total) {
   const R = 50;
   const C = 2 * Math.PI * R;
   const svg = svgEl('svg', { viewBox: '0 0 132 132', width: 132, height: 132 });
-  svg.append(svgEl('circle', { cx: 66, cy: 66, r: R, fill: 'none', stroke: '#FBE0EA', 'stroke-width': 20 }));
+  svg.append(svgEl('circle', { cx: 66, cy: 66, r: R, fill: 'none', stroke: '#FBE3EC', 'stroke-width': 20 }));
   const ring = svgEl('g', { transform: 'rotate(-90 66 66)' });
   const legend = document.createElement('ul');
   legend.className = 'home-legend';
